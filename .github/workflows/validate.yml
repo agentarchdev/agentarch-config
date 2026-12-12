@@ -16,3 +16,6 @@ jobs:
     uses: agentarchdev/agentarch/.github/workflows/factory-validate.yml@main
     with:
       source-path: .
+      # factoryctl 0.1.1 understands the coding bundle kind. Pinned by digest
+      # so a review validates against the loader that will publish the tree.
+      validator-image: ghcr.io/agentarchdev/agentarch/factoryctl@sha256:11668d65c86538fea73e72e02be76d085b22712567e029cb06d333d94abd77e4

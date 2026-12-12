@@ -95,6 +95,12 @@ This tree cannot change, and must never contain:
 
 ## Catalogue images are pinned by digest
 
+The `coding` bundle imports
+`ghcr.io/agentarchdev/agentarch/coding-harness@sha256:e992c642bf53dc6ccb16dd6eb583210beddab81177ac2c5c7896268f941c306b`.
+That is the digest the platform's `runtime-image` workflow printed and verified
+for the `runtime-v0.1.1` tag. The `busybox` bundle below is the shell runner the
+acceptance workspace still uses.
+
 The `stub-shell` bundle imports
 `busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662`.
 That is the manifest-index digest of `busybox:1.36` on Docker Hub, resolved from
