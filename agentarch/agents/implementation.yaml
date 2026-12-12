@@ -1,5 +1,5 @@
 agent: implementation
-runtime: stub-shell
+runtime: coding
 model: deepseek-flash
 skills:
   - verify-platform-change

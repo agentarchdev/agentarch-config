@@ -1,27 +1,29 @@
 # Workspace defaults and run policy for AgentArch's own implementation work.
 # An agent file overrides either default.
-runtime: stub-shell
+runtime: coding
 model: deepseek-flash
 
 # The project this workspace moves cards on. The project number is quoted: it
 # is a string, and an unquoted number fails the load. The credential stays in
-# the platform-owned Secret; this file never names a Secret.
+# the platform-owned Secret; this file never names a Secret. A coding run lands
+# in Review because a draft pull request is the work product, not Done.
 board:
   provider: github
   project_number: "1"
-  success_column: Done
+  success_column: Review
   failure_column: Todo
 
 # Bounds and gate for every run in this workspace. The platform keeps its own
 # ceilings: a value above them fails publish, so this file cannot grant itself
-# an unbounded run.
+# an unbounded run. A coding run edits a checkout and builds it, so its window
+# and budget are larger than the stub shell's.
 policy:
   timeout:
-    default_seconds: 900
-    max_seconds: 7200
+    default_seconds: 1800
+    max_seconds: 2400
   budget_usd:
-    default: 1.00
-    max: 10.00
+    default: 5.00
+    max: 20.00
   approval:
     required: true
     timeout_seconds: 3600

@@ -15,6 +15,25 @@ bundles:
     env:
       - name: AGENTARCH_RUNNER
         value: stub-shell
+  coding:
+    # The platform's coding harness, published from the runtime-v0.1.0 tag.
+    # Digest-pinned like every catalogue image: a tag would let the image move
+    # under a fixed configuration version.
+    kind: coding
+    image: ghcr.io/agentarchdev/agentarch/coding-harness@sha256:e992c642bf53dc6ccb16dd6eb583210beddab81177ac2c5c7896268f941c306b
+    default_model: deepseek-flash
+    models:
+      - deepseek-flash
+      - deepseek-chat
+    max_execution_seconds: 2400
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: "2"
+        memory: 4Gi
+        ephemeral-storage: 8Gi
 models:
   deepseek-flash:
     provider: deepseek
