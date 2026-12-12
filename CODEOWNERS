@@ -1,0 +1,12 @@
+# A change to the catalogue or the mechanism needs the platform owner; a change
+# to the workspace is the workspace owner's. GitHub applies the last matching
+# pattern, so the specific paths come first.
+
+# Platform-owned: the catalogue, the CI wiring and this file.
+/catalog.yaml             @bolacha
+/.github/workflows/       @bolacha
+/CODEOWNERS               @bolacha
+/README.md                @bolacha
+
+# The AgentArch workspace: defaults, policy, agents and skill content.
+/agentarch/               @bolacha

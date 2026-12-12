@@ -1,0 +1,19 @@
+# Platform-owned catalogue. A workspace file may name what appears here and
+# nothing else: the images, the model allowance and the injected environment
+# stay with the platform, even though this file lives beside the workspace.
+#
+# Every catalogue image is pinned by digest. A tag would let the image move
+# under a fixed configuration version, so the version would stop describing
+# what actually ran. See README.md for how the digest was resolved.
+bundles:
+  stub-shell:
+    image: busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+    default_model: deepseek-chat
+    models:
+      - deepseek-chat
+    env:
+      - name: AGENTARCH_RUNNER
+        value: stub-shell
+models:
+  deepseek-chat:
+    provider: deepseek

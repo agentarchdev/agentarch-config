@@ -1,0 +1,18 @@
+# Workspace defaults and run policy for AgentArch's own implementation work.
+# An agent file overrides either default.
+runtime: stub-shell
+model: deepseek-chat
+
+# Bounds and gate for every run in this workspace. The platform keeps its own
+# ceilings: a value above them fails publish, so this file cannot grant itself
+# an unbounded run.
+policy:
+  timeout:
+    default_seconds: 900
+    max_seconds: 7200
+  budget_usd:
+    default: 1.00
+    max: 10.00
+  approval:
+    required: true
+    timeout_seconds: 3600

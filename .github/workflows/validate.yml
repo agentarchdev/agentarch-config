@@ -1,0 +1,18 @@
+name: validate
+
+# Runs the platform's own loader against this tree. The validator repository is
+# public, so the checkout needs no token and this workflow needs no secret.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  factory:
+    name: factory tree
+    uses: agentarchdev/agentarch/.github/workflows/factory-validate.yml@main
+    with:
+      source-path: .
