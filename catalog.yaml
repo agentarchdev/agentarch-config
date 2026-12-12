@@ -20,7 +20,7 @@ bundles:
     # Digest-pinned like every catalogue image: a tag would let the image move
     # under a fixed configuration version.
     kind: coding
-    image: ghcr.io/agentarchdev/agentarch/coding-harness@sha256:e992c642bf53dc6ccb16dd6eb583210beddab81177ac2c5c7896268f941c306b
+    image: ghcr.io/agentarchdev/agentarch/coding-harness@sha256:d911d9e3660d203b78cc8d0c9d4e637284a379c95464cf8f1673a0a12687b1b3
     default_model: deepseek-flash
     models:
       - deepseek-flash
