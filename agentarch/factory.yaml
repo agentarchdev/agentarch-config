@@ -3,6 +3,15 @@
 runtime: stub-shell
 model: deepseek-chat
 
+# The project this workspace moves cards on. The project number is quoted: it
+# is a string, and an unquoted number fails the load. The credential stays in
+# the platform-owned Secret; this file never names a Secret.
+board:
+  provider: github
+  project_number: "1"
+  success_column: Done
+  failure_column: Todo
+
 # Bounds and gate for every run in this workspace. The platform keeps its own
 # ceilings: a value above them fails publish, so this file cannot grant itself
 # an unbounded run.

@@ -50,8 +50,12 @@ field. Comments and ordering are free; they never change a version.
   workspace may reference. It is in this repository so a change is reviewable,
   but it is platform-owned: review it as a platform change.
 
-The workspace does not declare `board:` yet. A run that names an external card
-is therefore refused at create until that mapping is added.
+**Board mapping.** `agentarch/factory.yaml` maps the workspace to GitHub project
+1 (`AgentArch implementation`) in the `agentarchdev` organization: a successful
+run moves its card to `Done`, a failed run moves it to `Todo`. The project
+credential stays in the platform-owned Secret and never appears here. The
+mapping is pinned into a run at create, so editing a column affects the next
+run, not one already in flight.
 
 ## What stays with the platform
 
