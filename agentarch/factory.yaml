@@ -1,7 +1,7 @@
 # Workspace defaults and run policy for AgentArch's own implementation work.
 # An agent file overrides either default.
 runtime: stub-shell
-model: deepseek-chat
+model: deepseek-flash
 
 # The project this workspace moves cards on. The project number is quoted: it
 # is a string, and an unquoted number fails the load. The credential stays in

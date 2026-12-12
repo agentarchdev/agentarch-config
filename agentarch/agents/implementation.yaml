@@ -1,6 +1,6 @@
 agent: implementation
 runtime: stub-shell
-model: deepseek-chat
+model: deepseek-flash
 skills:
   - verify-platform-change
 instructions: |
