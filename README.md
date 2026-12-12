@@ -96,9 +96,9 @@ This tree cannot change, and must never contain:
 ## Catalogue images are pinned by digest
 
 The `coding` bundle imports
-`ghcr.io/agentarchdev/agentarch/coding-harness@sha256:d911d9e3660d203b78cc8d0c9d4e637284a379c95464cf8f1673a0a12687b1b3`.
+`ghcr.io/agentarchdev/agentarch/coding-harness@sha256:bcd95b8e2b9a59bfbec9dac23a344e5b27d57de86cf148b722319cc4d461ddfe`.
 That is the digest the platform's `runtime-image` workflow printed and verified
-for the `runtime-v0.1.2` tag. The `busybox` bundle below is the shell runner the
+for the `runtime-v0.1.3` tag. The `busybox` bundle below is the shell runner the
 acceptance workspace still uses.
 
 The `stub-shell` bundle imports
