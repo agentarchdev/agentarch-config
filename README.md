@@ -36,10 +36,10 @@ field. Comments and ordering are free; they never change a version.
   model an agent inherits when it names none. A default is a fallback, not a
   constraint: an agent may choose anything the catalogue allows.
 - **Run policy.** `agentarch/factory.yaml`'s `policy:` block bounds and gates
-  every run in the workspace: a 900 s default timeout with a 7200 s maximum, a
-  $1.00 default budget with a $10.00 maximum, and an approval gate that must be
-  answered within 3600 s. A create request above the workspace maximum is
-  refused, not clamped.
+  every run in the workspace: a default timeout of 1800 s with a 2400 s
+  maximum, a default budget of $5.00 with a $20.00 maximum, and an approval gate
+  that must be answered within 3600 s. A create request above the workspace
+  maximum is refused, not clamped.
 - **Agents.** `agentarch/agents/*.yaml` describes one run: its name, runtime,
   model, selected skills, and instructions.
 - **Skill content.** `agentarch/skills/<name>/SKILL.md` is UTF-8 text published
@@ -52,7 +52,8 @@ field. Comments and ordering are free; they never change a version.
 
 **Board mapping.** `agentarch/factory.yaml` maps the workspace to GitHub project
 1 (`AgentArch implementation`) in the `agentarchdev` organization: a successful
-run moves its card to `Done`, a failed run moves it to `Todo`. The project
+run moves its card to `Review`, because a draft pull request is the work
+product, and a failed run moves it to `Todo`. The project
 credential stays in the platform-owned Secret and never appears here. The
 mapping is pinned into a run at create, so editing a column affects the next
 run, not one already in flight.
@@ -84,9 +85,10 @@ This tree cannot change, and must never contain:
    workflow, or this README follows `CODEOWNERS` and needs the platform owner.
 2. `.github/workflows/validate.yml` calls
    `agentarchdev/agentarch/.github/workflows/factory-validate.yml@main`, which
-   checks out this tree and runs the same `factoryctl validate` the platform
-   runs at publish. A tree that would not load fails the pull request with the
-   file and the field named, so the bad definition never reaches the platform.
+   runs the same `factoryctl validate` the platform runs at publish, from the
+   digest-pinned validator image named in the workflow. A tree that would not
+   load fails the pull request with the file and the field named, so the bad
+   definition never reaches the platform.
 3. Merge. The platform's watcher republishes on its sync interval, so the next
    run uses the new version without a restart. A run already in flight keeps the
    version it started with.
@@ -95,11 +97,12 @@ This tree cannot change, and must never contain:
 
 ## Catalogue images are pinned by digest
 
-The `coding` bundle imports
+The `coding` bundle, the workspace default, imports
 `ghcr.io/agentarchdev/agentarch/coding-harness@sha256:bcd95b8e2b9a59bfbec9dac23a344e5b27d57de86cf148b722319cc4d461ddfe`.
 That is the digest the platform's `runtime-image` workflow printed and verified
-for the `runtime-v0.1.3` tag. The `busybox` bundle below is the shell runner the
-acceptance workspace still uses.
+when it built git tag `runtime-v0.1.3` (image tag `0.1.3`);
+`docker buildx imagetools inspect ghcr.io/agentarchdev/agentarch/coding-harness:0.1.3`
+prints the same manifest-index digest.
 
 The `stub-shell` bundle imports
 `busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662`.
@@ -122,17 +125,19 @@ way, replace exactly that line, and explain the update in the pull request.
 
 ## Validate locally
 
-The CI check is one command: check out the platform repository and point it at
-this tree.
+CI runs the published validator image over this tree: no checkout of the
+platform and no Go toolchain. From the repository root:
 
 ```sh
-git clone https://github.com/agentarchdev/agentarch.git platform
-git clone https://github.com/agentarchdev/agentarch-config.git config
-cd platform
-go run ./cmd/factoryctl validate --source ../config
+docker run --rm --network none \
+  -v "$PWD":/config:ro \
+  ghcr.io/agentarchdev/agentarch/factoryctl@sha256:11668d65c86538fea73e72e02be76d085b22712567e029cb06d333d94abd77e4 \
+  validate --source=/config
 ```
 
-The command exits zero and prints the workspace and agent counts when the tree
-is valid. To exercise the platform ceilings explicitly, add
+The image digest is pinned so a review validates against the loader that will
+publish the tree; update it in the same change as the workflow. The command
+exits zero and prints the workspace and agent counts when the tree is valid. To
+exercise the platform ceilings explicitly, add
 `--policy-max-timeout-seconds 86400 --policy-max-budget-usd 50`; a workspace
 maximum above either value is a finding.
