@@ -16,7 +16,7 @@ bundles:
       - name: AGENTARCH_RUNNER
         value: stub-shell
   coding:
-    # The platform's coding harness, published from the runtime-v0.1.0 tag.
+    # The platform's coding harness, published from the runtime-v0.1.3 tag.
     # Digest-pinned like every catalogue image: a tag would let the image move
     # under a fixed configuration version.
     kind: coding
