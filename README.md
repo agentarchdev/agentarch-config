@@ -81,7 +81,8 @@ This tree cannot change, and must never contain:
 ## Changing a workspace
 
 1. Branch, edit the tree, and open a pull request against `main`. A change to
-   `agentarch/` needs only the workspace owner; a change to `catalog.yaml`, the
+   `agentarch/` needs only the workspace owner, except `agentarch/lessons/`,
+   which is gated like a platform change; a change to `catalog.yaml`, the
    workflow, or this README follows `CODEOWNERS` and needs the platform owner.
 2. `.github/workflows/validate.yml` calls
    `agentarchdev/agentarch/.github/workflows/factory-validate.yml@main`, which
