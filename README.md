@@ -131,7 +131,7 @@ platform and no Go toolchain. From the repository root:
 ```sh
 docker run --rm --network none \
   -v "$PWD":/config:ro \
-  ghcr.io/agentarchdev/agentarch/factoryctl@sha256:11668d65c86538fea73e72e02be76d085b22712567e029cb06d333d94abd77e4 \
+  ghcr.io/agentarchdev/agentarch/factoryctl@sha256:138204537fcb0d4c50af8f4ed1482581aff4610e36e3f2b5771d1327846a448f \
   validate --source=/config
 ```
 
