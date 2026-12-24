@@ -27,3 +27,11 @@ policy:
   approval:
     required: true
     timeout_seconds: 3600
+
+# Workspace gate commands injected into the coding wrapper. `make verify` runs
+# the repository's formatting, vet, test, build, OpenAPI, factory and Helm
+# checks.
+checks:
+  coding:
+    gate:
+      - make verify
