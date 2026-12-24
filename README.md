@@ -99,11 +99,10 @@ This tree cannot change, and must never contain:
 ## Catalogue images are pinned by digest
 
 The `coding` bundle, the workspace default, imports
-`ghcr.io/agentarchdev/agentarch/coding-harness@sha256:bcd95b8e2b9a59bfbec9dac23a344e5b27d57de86cf148b722319cc4d461ddfe`.
-That is the digest the platform's `runtime-image` workflow printed and verified
-when it built git tag `runtime-v0.1.3` (image tag `0.1.3`);
-`docker buildx imagetools inspect ghcr.io/agentarchdev/agentarch/coding-harness:0.1.3`
-prints the same manifest-index digest.
+`ghcr.io/agentarchdev/agentarch/coding-harness@sha256:10fd6ad6452d58c2284f3ba64de2672c040fbcc1da4ae4122c5110fdbeecb1da`.
+That is the multi-arch manifest-index digest of the published `0.7.0` image;
+`docker buildx imagetools inspect ghcr.io/agentarchdev/agentarch/coding-harness:0.7.0`
+prints the same digest.
 
 The `stub-shell` bundle imports
 `busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662`.

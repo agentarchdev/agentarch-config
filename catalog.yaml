@@ -16,11 +16,12 @@ bundles:
       - name: AGENTARCH_RUNNER
         value: stub-shell
   coding:
-    # The platform's coding harness, published from the runtime-v0.1.3 tag.
-    # Digest-pinned like every catalogue image: a tag would let the image move
-    # under a fixed configuration version.
+    # The platform's coding harness, published from the 0.7.0 runtime image
+    # build (injected gate commands, framed markers, report marker, and bounded
+    # in-pod gate-fix loop). Digest-pinned like every catalogue image: a tag
+    # would let the image move under a fixed configuration version.
     kind: coding
-    image: ghcr.io/agentarchdev/agentarch/coding-harness@sha256:bcd95b8e2b9a59bfbec9dac23a344e5b27d57de86cf148b722319cc4d461ddfe
+    image: ghcr.io/agentarchdev/agentarch/coding-harness@sha256:10fd6ad6452d58c2284f3ba64de2672c040fbcc1da4ae4122c5110fdbeecb1da
     default_model: deepseek-flash
     models:
       - deepseek-flash
