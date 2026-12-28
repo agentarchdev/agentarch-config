@@ -13,11 +13,8 @@ permissions:
 jobs:
   factory:
     name: factory tree
-    uses: agentarchdev/agentarch/.github/workflows/factory-validate.yml@28cd8978385344baf514db9bc2f09eefbd48fd98
+    uses: agentarchdev/agentarch/.github/workflows/factory-validate.yml@main
     with:
       source-path: .
-      # The published factoryctl v0.2.0 image predates the checks: block this
-      # tree already declares, so validate from the pinned platform commit until
-      # a newer validator image is published and pinned here.
-      validator-image: source
-      validator-ref: 28cd8978385344baf514db9bc2f09eefbd48fd98
+      # factoryctl v0.5.1, pinned by digest, includes checks: and workflows/.
+      validator-image: ghcr.io/agentarchdev/agentarch/factoryctl@sha256:df8a5f397f8a939775ffd4b0c5ae98c93ce22c98e4af246910ea2a2ac4604829
