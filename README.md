@@ -16,6 +16,7 @@ values, and the same tree works on any installation.
 ├── catalog.yaml                          platform-owned: bundles and models
 ├── agentarch/                            workspace id is the folder name
 │   ├── factory.yaml                      defaults and run policy
+│   ├── workflows/                        optional: specialist workflow definitions
 │   ├── agents/
 │   │   └── implementation.yaml           how an implementation run works
 │   └── skills/
@@ -40,6 +41,18 @@ field. Comments and ordering are free; they never change a version.
   maximum, a default budget of $5.00 with a $20.00 maximum, and an approval gate
   that must be answered within 3600 s. A create request above the workspace
   maximum is refused, not clamped.
+- **Specialist workflows.** An optional `agentarch/workflows/<name>.yaml` file
+  defines a bounded read-only specialist workflow: one to four `kind: verify`
+  agents from this workspace, required timeout and budget limits, output
+  switches (`card_comment`, `pr_comment`, `gate_evidence`), and optional
+  advisory `column` triggers validated against the workspace squad. An advisory
+  trigger starts when a card enters or parks at that column, stores a
+  fail-closed result, optionally comments on the card and linked pull request,
+  and adds the result to review-gate evidence; it never moves a card or
+  approves a gate. This workspace has no `squad.yaml` and no workflow yet, so it
+  declares no column triggers. The validator image pinned in
+  `.github/workflows/validate.yml` predates `workflows/`; bump that
+  `validator-image` digest in the same pull request that adds a workflow file.
 - **Agents.** `agentarch/agents/*.yaml` describes one run: its name, runtime,
   model, selected skills, and instructions.
 - **Skill content.** `agentarch/skills/<name>/SKILL.md` is UTF-8 text published
@@ -81,7 +94,8 @@ This tree cannot change, and must never contain:
 ## Changing a workspace
 
 1. Branch, edit the tree, and open a pull request against `main`. A change to
-   `agentarch/` needs only the workspace owner, except `agentarch/lessons/`,
+   `agentarch/` or `agentarch/workflows/` needs only the workspace owner,
+   except `agentarch/lessons/`,
    which is gated like a platform change; a change to `catalog.yaml`, the
    workflow, or this README follows `CODEOWNERS` and needs the platform owner.
 2. `.github/workflows/validate.yml` calls
