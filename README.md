@@ -45,7 +45,9 @@ field. Comments and ordering are free; they never change a version.
   defines a bounded read-only specialist workflow: one to four `kind: verify`
   agents from this workspace, required timeout and budget limits, output
   switches (`card_comment`, `pr_comment`, `gate_evidence`), and optional
-  advisory `column` triggers validated against the workspace squad. An advisory
+  advisory `column` triggers validated against the workspace squad or
+  `on: pull_request` triggers (bounded actions, default opened/synchronize) for
+  cardless same-repository pull request workflows. An advisory
   trigger starts when a card enters or parks at that column, stores a
   fail-closed result, optionally comments on the card and linked pull request,
   and adds the result to review-gate evidence. A squad stage with
