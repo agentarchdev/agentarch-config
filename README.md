@@ -48,9 +48,12 @@ field. Comments and ordering are free; they never change a version.
   advisory `column` triggers validated against the workspace squad. An advisory
   trigger starts when a card enters or parks at that column, stores a
   fail-closed result, optionally comments on the card and linked pull request,
-  and adds the result to review-gate evidence; it never moves a card or
-  approves a gate. This workspace has no `squad.yaml` and no workflow yet, so it
-  declares no column triggers. The validator image pinned in
+  and adds the result to review-gate evidence. A squad stage with
+  `action: workflow` and `workflow:` or `workflows:` can run one or more
+  definitions as a blocking stage that routes the card on their joined result
+  through a fenced card-workflow board move and summary comment; a specialist
+  workflow itself never moves a card or approves a gate. This workspace has no
+  `squad.yaml` and no workflow yet, so it declares no column triggers. The validator image pinned in
   `.github/workflows/validate.yml` predates `workflows/`; bump that
   `validator-image` digest in the same pull request that adds a workflow file.
 - **Agents.** `agentarch/agents/*.yaml` describes one run: its name, runtime,
